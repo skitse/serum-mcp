@@ -13,6 +13,8 @@ separate, separately-billed API call.
 
 from __future__ import annotations
 
+from importlib.util import find_spec
+
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
@@ -32,8 +34,8 @@ mcp = FastMCP(
     instructions=(
         "Generate, edit and save Xfer Serum 2 (.SerumPreset) files. Presets "
         "are written directly to the user's configured Serum presets folder "
-        "(see SERUM_PRESETS_PATH) as valid .SerumPreset files -- no DAW, "
-        "plugin host, or audio rendering is involved at any point.\n\n"
+        "(see SERUM_PRESETS_PATH) without a DAW. If audition is available, use one "
+        "batch for listening comparisons and rate blind slots before revealing.\n\n"
         "You (the calling model) are responsible for sound design: turn the "
         "user's natural-language request into a PresetSpec yourself -- this "
         "server has no LLM of its own. Call list_parameters() first if "
@@ -1173,6 +1175,12 @@ def analyze_sample_file(path: str) -> str:
     if the user cares about the sample's original recorded pitch.
     """
     return _analyze_sample_file(path)
+
+
+if all(find_spec(dep) is not None for dep in ("pedalboard", "pyloudnorm", "scipy")):
+    from serum_mcp.audition.tool import register
+
+    register(mcp)
 
 
 def main() -> None:

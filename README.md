@@ -19,9 +19,12 @@ Claude: [builds a PresetSpec from your description, calls
 ```
 
 Open Serum in whatever DAW you use (FL Studio, Ableton, Bitwig, ...), load
-the preset, done. `serum-mcp` never touches your DAW, never renders audio,
-and never loads the Serum plugin itself — it reads and writes the
-`.SerumPreset` file format directly.
+the preset, done. The core tools read and write `.SerumPreset` directly.
+
+**[Optional batch audition](docs/AUDITION.md)** — install with
+`uv sync --extra audition` to hear multiple variants in one MCP call using
+your local Serum 2 VST3. Compare blind, refine by letter and export a winner.
+Use `serum-listen` for a small, listening-only tool catalog.
 
 ## Why
 
@@ -48,11 +51,10 @@ and [Pounding Systems' AI preset generator](https://pounding.systems/products/ai
 
 By design, and deliberately not planned for later:
 
-- No MIDI generation or writing.
+- No MIDI file writing. The optional host schedules notes for playback.
 - No real-time DAW control, automation, or plugin scripting (no FL Studio
   MIDI scripting, no Ableton Remote Script, no ReaScript).
-- No loading of the Serum plugin itself — this tool does not render or
-  preview audio. Input is text, output is a `.SerumPreset` file.
+- The default installation requires no plugin. Only the audition extra loads Serum.
 - No DAW dependency anywhere in the pipeline. FL Studio is only where the
   author happens to open Serum afterwards; any DAW works identically.
 
@@ -311,10 +313,8 @@ knowledge. A few things that noticeably change how well that goes:
   "this reads as a pluck, not a flute", "there's no real breath/texture
   layer") rather than a general "I don't like it." A specific complaint is
   something the model can actually act on.
-- **Always load the result in real Serum.** Nothing in this pipeline renders
-  or listens to audio — the test suite and `describe_preset` confirm a file
-  is *structurally* valid, never that it *sounds* right. Test-listening is
-  the only way to actually judge a preset.
+- **Listen to the result in Serum.** Use the audition extra or your DAW.
+  Structural checks alone cannot judge the sound.
 - Asking for a themed **bank** of presets defaults to melodic/textural roles
   (lead, pluck, pad, keys, arp, ...) — mention bass or FX/riser presets
   explicitly if you want those included too.
@@ -371,10 +371,7 @@ depth, not a minimal valid spec:
   describe_preset() on it directly to ground the new design in its
   actual parameters, rather than guessing from its name alone.
 
-Always remind me to load the result in real Serum to check it sounds
-right -- nothing in this pipeline renders or listens to audio, so
-describe_preset()/tests only confirm the file is structurally valid,
-never that it sounds correct.
+Use audition when available to compare sounds, then check the final choice in Serum.
 ```
 
 ## Prior art
@@ -413,16 +410,13 @@ one-shot generation), and honesty about format coverage (see
 - **V1** (this repo, current): generate from a description, edit an existing
   preset by instruction, write directly to your Serum presets folder,
   documented and tested parameter schema.
-- **V2** (not started): "reproduce this sound" from an audio file, via audio
-  rendering (e.g. [`spotify/pedalboard`](https://github.com/spotify/pedalboard))
-  and spectral comparison. The current architecture deliberately avoids
-  choices that would foreclose this later.
+- **Future work**: automatic patch matching from a reference recording.
+  The audition extra already supports listening against a reference.
 
 ## Privacy Policy
 
 See [`docs/PRIVACY.md`](docs/PRIVACY.md). Short version: `serum-mcp` makes no
-network requests and collects no data -- everything it does is local file
-I/O against your own Serum presets/tables folders.
+network requests. Audition stores local run files and returns audio to your MCP client by default.
 
 ## Contributing
 

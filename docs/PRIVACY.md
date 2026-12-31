@@ -1,7 +1,5 @@
 # Privacy Policy
 
-**Last updated: 2026-09-01**
-
 `serum-mcp` is a local MCP server. It runs entirely on your own machine and
 makes no network requests of any kind.
 
@@ -24,22 +22,16 @@ All work happens through local file I/O:
   synthesized wavetable `.wav`, to your configured Serum presets/tables
   folders (see `SERUM_PRESETS_PATH` / `SERUM_TABLES_PATH` in the README).
 
-Everything it reads or writes stays on your filesystem, under your own
-account, for as long as you keep those files. `serum-mcp` itself keeps no
-separate copy, cache, log, or history of anything you generate.
+The optional audition tool also reads selected backing and reference audio.
+It keeps a local reel, shortlisted preset copies, paths, parameters, metrics
+and any submitted ratings under `SERUM_AUDITION_DIR` (default
+`~/.cache/serum-mcp/auditions`). Delete individual run directories to
+remove this history. The in-memory synthesis cache ends with the server.
 
-## Third-party sharing
+## Third-party software and MCP clients
 
-None. There is nothing to share -- no server-side component, no cloud
-backend, and no third party this project sends data to.
-
-## Data retention
-
-Not applicable: `serum-mcp` does not retain anything itself. The only
-persistent output is the preset/wavetable files it writes, which you own and
-control exactly like any other file on your disk.
-
-## Contact
-
-Questions about this policy or the project: open an issue at
-https://github.com/Celian-mrc/serum-mcp/issues.
+The optional host runs the locally installed Serum plugin in a separate
+process. Its licensing and network behavior are governed by its vendor.
+The MCP server returns tool results to your client. The client may send
+these results, including file paths and preview audio, to its model provider.
+Use `inline:false` to return a local path without the audio block.

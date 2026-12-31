@@ -30,6 +30,14 @@ Issues = "https://github.com/Celian-mrc/serum-mcp/issues"
 
 [project.scripts]
 serum-mcp = "serum_mcp.server:main"
+serum-listen = "serum_mcp.audition.tool:main"
+
+[project.optional-dependencies]
+audition = [
+    "pedalboard>=0.9.26,<0.10",
+    "pyloudnorm>=0.2,<0.3",
+    "scipy>=1.12",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -37,6 +45,9 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/serum_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"fixtures/init_preset.SerumPreset" = "serum_mcp/fixtures/init_preset.SerumPreset"
 
 [dependency-groups]
 dev = [

@@ -12,7 +12,9 @@ from serum_mcp.preset.packer import SerumPreset, pack_file, unpack_file
 from ._dependencies import append_dependency_note
 from ._naming import sanitize_subfolder, slugify_preset_name
 
-FIXTURES_DIR = Path(__file__).resolve().parents[3] / "fixtures"
+FIXTURES_DIR = Path(__file__).resolve().parents[1] / "fixtures"
+if not FIXTURES_DIR.is_dir():  # Editable source checkout
+    FIXTURES_DIR = Path(__file__).resolve().parents[3] / "fixtures"
 INIT_PRESET_PATH = FIXTURES_DIR / "init_preset.SerumPreset"
 
 
